@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a bug in envdiff
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the details below.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: "envdiff shows X but I expected Y"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this?
+      placeholder: |
+        1. Create .env.example with ...
+        2. Create .env with ...
+        3. Run `envdiff .env.example .env`
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: env-files
+    attributes:
+      label: ".env file contents (sanitized)"
+      description: Share the relevant .env files with sensitive values removed.
+      render: dotenv
+
+  - type: input
+    id: version
+    attributes:
+      label: envdiff version
+      description: "Run `envdiff --version`"
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: "macOS 15.2, Ubuntu 24.04, Windows 11"
+    validations:
+      required: true

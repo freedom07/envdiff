@@ -7,6 +7,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var version = "dev"
+
 var (
 	showValues bool
 	formatFlag string
@@ -14,11 +16,12 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "envdiff [file1] [file2]",
-	Short: "Compare and validate .env files",
-	Long:  "envdiff compares two .env files and highlights missing, extra, and different variables with colored output.",
-	Args:  cobra.RangeArgs(0, 2),
-	Run:   runDiff,
+	Use:     "envdiff [file1] [file2]",
+	Short:   "Compare and validate .env files",
+	Long:    "envdiff compares two .env files and highlights missing, extra, and different variables with colored output.",
+	Version: version,
+	Args:    cobra.RangeArgs(0, 2),
+	Run:     runDiff,
 }
 
 func init() {
